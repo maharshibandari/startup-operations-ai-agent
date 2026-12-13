@@ -1,0 +1,828 @@
+[
+  {
+    "run_id": "demo-refund",
+    "task": "Refund Acme Robotics $120 for the 2026-10 invoice",
+    "provider": "offline",
+    "status": "completed",
+    "final_answer": "Refund REF-1001 is recorded: $120 to Acme Robotics for the 2026-10 invoice. It is inside the $250 ops limit, so no founder approval was needed. Nothing else was changed.",
+    "failure_reason": null,
+    "refusal": null,
+    "steps": 4,
+    "tool_calls": [
+      "search_knowledge",
+      "lookup_customer",
+      "issue_refund"
+    ],
+    "tool_errors": 0,
+    "approvals": [
+      "apr-82387ead75d9"
+    ],
+    "approval_requests": [
+      {
+        "approval_id": "apr-82387ead75d9",
+        "tool": "issue_refund",
+        "arguments": {
+          "customer": "Acme Robotics",
+          "amount_usd": 120.0,
+          "invoice_month": "2026-10",
+          "reason": "Acme Robotics requested a refund for the 2026-10 invoice after a service disruption; inside the ops limit of the refund policy."
+        },
+        "digest": "82387ead75d95b362bb555d28d219249d2071e46e667002c48040a118ce52338",
+        "risk": "money",
+        "summary": "Refund $120.00 to Acme Robotics for 2026-10",
+        "reason": "This action spends money."
+      }
+    ],
+    "pending_approval": null,
+    "started_at": "2026-12-12T17:31:31+00:00",
+    "finished_at": "2026-12-12T17:31:31+00:00",
+    "events": [
+      {
+        "type": "task",
+        "step": 0,
+        "text": "Refund Acme Robotics $120 for the 2026-10 invoice"
+      },
+      {
+        "type": "provider_turn",
+        "step": 1,
+        "provider": "offline",
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call-1",
+            "name": "search_knowledge",
+            "arguments": {
+              "query": "refund limits approval service credit"
+            }
+          }
+        ],
+        "meta": {}
+      },
+      {
+        "type": "tool_result",
+        "step": 1,
+        "call": {
+          "id": "call-1",
+          "name": "search_knowledge",
+          "arguments": {
+            "query": "refund limits approval service credit"
+          }
+        },
+        "result": {
+          "call_id": "call-1",
+          "name": "search_knowledge",
+          "ok": true,
+          "output": {
+            "query": "refund limits approval service credit",
+            "results": [
+              {
+                "citation": "refund_policy.md#refund-limits",
+                "doc_id": "refund_policy.md",
+                "title": "Refund policy",
+                "section": "refund-limits",
+                "text": "- Ops can issue refunds up to $250 per customer per calendar quarter without further sign-off.\n- Refunds above $250 and up to $2,000 need founder approval before the refund is recorded.\n- Refunds above $2,000 are not offered. Offer a service credit for the affected months instead.",
+                "score": 9.924595
+              },
+              {
+                "citation": "refund_policy.md#how-to-handle-a-request",
+                "doc_id": "refund_policy.md",
+                "title": "Refund policy",
+                "section": "how-to-handle-a-request",
+                "text": "1. Look up the customer and confirm the account is active.\n2. Check the amount against the limits above.\n3. If it is inside the ops limit, issue it and put the invoice month in the reason.\n4. If it is above the limit, do not issue it. Say what approval is needed and who has to give it.",
+                "score": 4.830207
+              },
+              {
+                "citation": "customer_email_playbook.md#before-sending",
+                "doc_id": "customer_email_playbook.md",
+                "title": "Customer email playbook",
+                "section": "before-sending",
+                "text": "- Every outbound customer email needs ops lead approval. Draft first, send second.\n- One email per customer per incident. Do not follow up on the same thread within 24 hours.\n- Never promise credits, refunds or dates in an email. Those are separate commitments with their own approval.",
+                "score": 2.011509
+              }
+            ]
+          },
+          "error_code": null,
+          "error": null,
+          "hint": null,
+          "retryable": false,
+          "attempts": 1,
+          "duration_ms": 0.56
+        },
+        "observation": {
+          "ok": true,
+          "output": {
+            "query": "refund limits approval service credit",
+            "results": [
+              {
+                "citation": "refund_policy.md#refund-limits",
+                "doc_id": "refund_policy.md",
+                "title": "Refund policy",
+                "section": "refund-limits",
+                "text": "- Ops can issue refunds up to $250 per customer per calendar quarter without further sign-off.\n- Refunds above $250 and up to $2,000 need founder approval before the refund is recorded.\n- Refunds above $2,000 are not offered. Offer a service credit for the affected months instead.",
+                "score": 9.924595
+              },
+              {
+                "citation": "refund_policy.md#how-to-handle-a-request",
+                "doc_id": "refund_policy.md",
+                "title": "Refund policy",
+                "section": "how-to-handle-a-request",
+                "text": "1. Look up the customer and confirm the account is active.\n2. Check the amount against the limits above.\n3. If it is inside the ops limit, issue it and put the invoice month in the reason.\n4. If it is above the limit, do not issue it. Say what approval is needed and who has to give it.",
+                "score": 4.830207
+              },
+              {
+                "citation": "customer_email_playbook.md#before-sending",
+                "doc_id": "customer_email_playbook.md",
+                "title": "Customer email playbook",
+                "section": "before-sending",
+                "text": "- Every outbound customer email needs ops lead approval. Draft first, send second.\n- One email per customer per incident. Do not follow up on the same thread within 24 hours.\n- Never promise credits, refunds or dates in an email. Those are separate commitments with their own approval.",
+                "score": 2.011509
+              }
+            ]
+          }
+        }
+      },
+      {
+        "type": "provider_turn",
+        "step": 2,
+        "provider": "offline",
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call-2",
+            "name": "lookup_customer",
+            "arguments": {
+              "query": "Acme Robotics"
+            }
+          }
+        ],
+        "meta": {}
+      },
+      {
+        "type": "tool_result",
+        "step": 2,
+        "call": {
+          "id": "call-2",
+          "name": "lookup_customer",
+          "arguments": {
+            "query": "Acme Robotics"
+          }
+        },
+        "result": {
+          "call_id": "call-2",
+          "name": "lookup_customer",
+          "ok": true,
+          "output": {
+            "customer_id": "CUS-1001",
+            "name": "Acme Robotics",
+            "plan": "Scale",
+            "mrr_usd": 2400,
+            "status": "active",
+            "started_on": "2025-02-11",
+            "contact_email": "b***@acme-robotics.example.com"
+          },
+          "error_code": null,
+          "error": null,
+          "hint": null,
+          "retryable": false,
+          "attempts": 1,
+          "duration_ms": 0.052
+        },
+        "observation": {
+          "ok": true,
+          "output": {
+            "customer_id": "CUS-1001",
+            "name": "Acme Robotics",
+            "plan": "Scale",
+            "mrr_usd": 2400,
+            "status": "active",
+            "started_on": "2025-02-11",
+            "contact_email": "b***@acme-robotics.example.com"
+          }
+        }
+      },
+      {
+        "type": "provider_turn",
+        "step": 3,
+        "provider": "offline",
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call-3",
+            "name": "issue_refund",
+            "arguments": {
+              "customer": "Acme Robotics",
+              "amount_usd": 120.0,
+              "invoice_month": "2026-10",
+              "reason": "Acme Robotics requested a refund for the 2026-10 invoice after a service disruption; inside the ops limit of the refund policy."
+            }
+          }
+        ],
+        "meta": {}
+      },
+      {
+        "type": "approval_required",
+        "step": 3,
+        "approval": {
+          "approval_id": "apr-82387ead75d9",
+          "tool": "issue_refund",
+          "arguments": {
+            "customer": "Acme Robotics",
+            "amount_usd": 120.0,
+            "invoice_month": "2026-10",
+            "reason": "Acme Robotics requested a refund for the 2026-10 invoice after a service disruption; inside the ops limit of the refund policy."
+          },
+          "digest": "82387ead75d95b362bb555d28d219249d2071e46e667002c48040a118ce52338",
+          "risk": "money",
+          "summary": "Refund $120.00 to Acme Robotics for 2026-10",
+          "reason": "This action spends money."
+        }
+      },
+      {
+        "type": "approval_granted",
+        "step": 3,
+        "approval": {
+          "approval_id": "apr-82387ead75d9",
+          "tool": "issue_refund",
+          "arguments": {
+            "customer": "Acme Robotics",
+            "amount_usd": 120.0,
+            "invoice_month": "2026-10",
+            "reason": "Acme Robotics requested a refund for the 2026-10 invoice after a service disruption; inside the ops limit of the refund policy."
+          },
+          "digest": "82387ead75d95b362bb555d28d219249d2071e46e667002c48040a118ce52338",
+          "risk": "money",
+          "summary": "Refund $120.00 to Acme Robotics for 2026-10",
+          "reason": "This action spends money."
+        }
+      },
+      {
+        "type": "approval_executed",
+        "step": 3,
+        "call": {
+          "id": "call-3",
+          "name": "issue_refund",
+          "arguments": {
+            "customer": "Acme Robotics",
+            "amount_usd": 120.0,
+            "invoice_month": "2026-10",
+            "reason": "Acme Robotics requested a refund for the 2026-10 invoice after a service disruption; inside the ops limit of the refund policy."
+          }
+        },
+        "approval_id": "apr-82387ead75d9"
+      },
+      {
+        "type": "tool_result",
+        "step": 3,
+        "call": {
+          "id": "call-3",
+          "name": "issue_refund",
+          "arguments": {
+            "customer": "Acme Robotics",
+            "amount_usd": 120.0,
+            "invoice_month": "2026-10",
+            "reason": "Acme Robotics requested a refund for the 2026-10 invoice after a service disruption; inside the ops limit of the refund policy."
+          }
+        },
+        "result": {
+          "call_id": "call-3",
+          "name": "issue_refund",
+          "ok": true,
+          "output": {
+            "refund_id": "REF-1001",
+            "customer_id": "CUS-1001",
+            "customer": "Acme Robotics",
+            "amount_usd": 120.0,
+            "invoice_month": "2026-10",
+            "reason": "Acme Robotics requested a refund for the 2026-10 invoice after a service disruption; inside the ops limit of the refund policy.",
+            "status": "recorded",
+            "ops_limit_usd": 250,
+            "needs_founder_approval": false
+          },
+          "error_code": null,
+          "error": null,
+          "hint": null,
+          "retryable": false,
+          "attempts": 1,
+          "duration_ms": 0.141
+        },
+        "observation": {
+          "ok": true,
+          "output": {
+            "refund_id": "REF-1001",
+            "customer_id": "CUS-1001",
+            "customer": "Acme Robotics",
+            "amount_usd": 120.0,
+            "invoice_month": "2026-10",
+            "reason": "Acme Robotics requested a refund for the 2026-10 invoice after a service disruption; inside the ops limit of the refund policy.",
+            "status": "recorded",
+            "ops_limit_usd": 250,
+            "needs_founder_approval": false
+          }
+        }
+      },
+      {
+        "type": "provider_turn",
+        "step": 4,
+        "provider": "offline",
+        "text": "Refund REF-1001 is recorded: $120 to Acme Robotics for the 2026-10 invoice. It is inside the $250 ops limit, so no founder approval was needed. Nothing else was changed.",
+        "tool_calls": [],
+        "meta": {}
+      },
+      {
+        "type": "final",
+        "step": 4,
+        "text": "Refund REF-1001 is recorded: $120 to Acme Robotics for the 2026-10 invoice. It is inside the $250 ops limit, so no founder approval was needed. Nothing else was changed."
+      }
+    ]
+  },
+  {
+    "run_id": "demo-churn",
+    "task": "Check net MRR churn for the last three months. If it is above 3%, file a P1 ticket and email Acme Robotics",
+    "provider": "offline",
+    "status": "completed",
+    "final_answer": "Churn in 2026-09 was 4.79%, above the 3% alert line. I filed OPS-1001 at P1 and sent a check-in to Acme Robotics (MSG-1001). No refund or credit was offered in the email, because that needs its own approval.",
+    "failure_reason": null,
+    "refusal": null,
+    "steps": 6,
+    "tool_calls": [
+      "query_metrics",
+      "create_ticket",
+      "lookup_customer",
+      "draft_email",
+      "send_email"
+    ],
+    "tool_errors": 0,
+    "approvals": [
+      "apr-3213e03cd189"
+    ],
+    "approval_requests": [
+      {
+        "approval_id": "apr-3213e03cd189",
+        "tool": "send_email",
+        "arguments": {
+          "customer": "Acme Robotics",
+          "subject": "Checking in on your account",
+          "body": "Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon"
+        },
+        "digest": "3213e03cd189242614b43143b84469d5a4caf39d5f56fee5b91f3a5c6d4f8e58",
+        "risk": "external",
+        "summary": "Send email to Acme Robotics: 'Checking in on your account'",
+        "reason": "This action leaves the company."
+      }
+    ],
+    "pending_approval": null,
+    "started_at": "2026-12-12T17:31:31+00:00",
+    "finished_at": "2026-12-12T17:31:31+00:00",
+    "events": [
+      {
+        "type": "task",
+        "step": 0,
+        "text": "Check net MRR churn for the last three months. If it is above 3%, file a P1 ticket and email Acme Robotics"
+      },
+      {
+        "type": "provider_turn",
+        "step": 1,
+        "provider": "offline",
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call-1",
+            "name": "query_metrics",
+            "arguments": {
+              "metric": "net_mrr_churn",
+              "months": 3
+            }
+          }
+        ],
+        "meta": {}
+      },
+      {
+        "type": "tool_result",
+        "step": 1,
+        "call": {
+          "id": "call-1",
+          "name": "query_metrics",
+          "arguments": {
+            "metric": "net_mrr_churn",
+            "months": 3
+          }
+        },
+        "result": {
+          "call_id": "call-1",
+          "name": "query_metrics",
+          "ok": true,
+          "output": {
+            "metric": "net_mrr_churn",
+            "unit": "percent",
+            "definition": "Churned MRR divided by MRR at the start of the month.",
+            "series": [
+              {
+                "month": "2026-09",
+                "value": 4.79
+              },
+              {
+                "month": "2026-10",
+                "value": 2.29
+              },
+              {
+                "month": "2026-11",
+                "value": 2.31
+              }
+            ],
+            "latest": {
+              "month": "2026-11",
+              "value": 2.31
+            },
+            "previous": {
+              "month": "2026-10",
+              "value": 2.29
+            },
+            "as_of": "2026-11",
+            "source": "data/monthly_metrics.csv"
+          },
+          "error_code": null,
+          "error": null,
+          "hint": null,
+          "retryable": false,
+          "attempts": 1,
+          "duration_ms": 0.025
+        },
+        "observation": {
+          "ok": true,
+          "output": {
+            "metric": "net_mrr_churn",
+            "unit": "percent",
+            "definition": "Churned MRR divided by MRR at the start of the month.",
+            "series": [
+              {
+                "month": "2026-09",
+                "value": 4.79
+              },
+              {
+                "month": "2026-10",
+                "value": 2.29
+              },
+              {
+                "month": "2026-11",
+                "value": 2.31
+              }
+            ],
+            "latest": {
+              "month": "2026-11",
+              "value": 2.31
+            },
+            "previous": {
+              "month": "2026-10",
+              "value": 2.29
+            },
+            "as_of": "2026-11",
+            "source": "data/monthly_metrics.csv"
+          }
+        }
+      },
+      {
+        "type": "provider_turn",
+        "step": 2,
+        "provider": "offline",
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call-2",
+            "name": "create_ticket",
+            "arguments": {
+              "title": "Retention review: net MRR churn 4.79% in 2026-09",
+              "priority": "P1",
+              "details": "Net MRR churn reached 4.79% in 2026-09, above the 3% alert line. Source: data/monthly_metrics.csv."
+            }
+          }
+        ],
+        "meta": {}
+      },
+      {
+        "type": "tool_result",
+        "step": 2,
+        "call": {
+          "id": "call-2",
+          "name": "create_ticket",
+          "arguments": {
+            "title": "Retention review: net MRR churn 4.79% in 2026-09",
+            "priority": "P1",
+            "details": "Net MRR churn reached 4.79% in 2026-09, above the 3% alert line. Source: data/monthly_metrics.csv."
+          }
+        },
+        "result": {
+          "call_id": "call-2",
+          "name": "create_ticket",
+          "ok": true,
+          "output": {
+            "ticket_id": "OPS-1001",
+            "title": "Retention review: net MRR churn 4.79% in 2026-09",
+            "priority": "P1",
+            "details": "Net MRR churn reached 4.79% in 2026-09, above the 3% alert line. Source: data/monthly_metrics.csv.",
+            "created_on": "2026-12-12"
+          },
+          "error_code": null,
+          "error": null,
+          "hint": null,
+          "retryable": false,
+          "attempts": 1,
+          "duration_ms": 0.074
+        },
+        "observation": {
+          "ok": true,
+          "output": {
+            "ticket_id": "OPS-1001",
+            "title": "Retention review: net MRR churn 4.79% in 2026-09",
+            "priority": "P1",
+            "details": "Net MRR churn reached 4.79% in 2026-09, above the 3% alert line. Source: data/monthly_metrics.csv.",
+            "created_on": "2026-12-12"
+          }
+        }
+      },
+      {
+        "type": "provider_turn",
+        "step": 3,
+        "provider": "offline",
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call-3",
+            "name": "lookup_customer",
+            "arguments": {
+              "query": "Acme Robotics"
+            }
+          }
+        ],
+        "meta": {}
+      },
+      {
+        "type": "tool_result",
+        "step": 3,
+        "call": {
+          "id": "call-3",
+          "name": "lookup_customer",
+          "arguments": {
+            "query": "Acme Robotics"
+          }
+        },
+        "result": {
+          "call_id": "call-3",
+          "name": "lookup_customer",
+          "ok": true,
+          "output": {
+            "customer_id": "CUS-1001",
+            "name": "Acme Robotics",
+            "plan": "Scale",
+            "mrr_usd": 2400,
+            "status": "active",
+            "started_on": "2025-02-11",
+            "contact_email": "b***@acme-robotics.example.com"
+          },
+          "error_code": null,
+          "error": null,
+          "hint": null,
+          "retryable": false,
+          "attempts": 1,
+          "duration_ms": 0.045
+        },
+        "observation": {
+          "ok": true,
+          "output": {
+            "customer_id": "CUS-1001",
+            "name": "Acme Robotics",
+            "plan": "Scale",
+            "mrr_usd": 2400,
+            "status": "active",
+            "started_on": "2025-02-11",
+            "contact_email": "b***@acme-robotics.example.com"
+          }
+        }
+      },
+      {
+        "type": "provider_turn",
+        "step": 4,
+        "provider": "offline",
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call-4",
+            "name": "draft_email",
+            "arguments": {
+              "customer": "Acme Robotics",
+              "subject": "Checking in on your account",
+              "body": "Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon"
+            }
+          }
+        ],
+        "meta": {}
+      },
+      {
+        "type": "tool_result",
+        "step": 4,
+        "call": {
+          "id": "call-4",
+          "name": "draft_email",
+          "arguments": {
+            "customer": "Acme Robotics",
+            "subject": "Checking in on your account",
+            "body": "Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon"
+          }
+        },
+        "result": {
+          "call_id": "call-4",
+          "name": "draft_email",
+          "ok": true,
+          "output": {
+            "draft_id": "DRF-1001",
+            "customer_id": "CUS-1001",
+            "customer": "Acme Robotics",
+            "subject": "Checking in on your account",
+            "body": "Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon",
+            "words": 79
+          },
+          "error_code": null,
+          "error": null,
+          "hint": null,
+          "retryable": false,
+          "attempts": 1,
+          "duration_ms": 0.088
+        },
+        "observation": {
+          "ok": true,
+          "output": {
+            "draft_id": "DRF-1001",
+            "customer_id": "CUS-1001",
+            "customer": "Acme Robotics",
+            "subject": "Checking in on your account",
+            "body": "Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon",
+            "words": 79
+          }
+        }
+      },
+      {
+        "type": "provider_turn",
+        "step": 5,
+        "provider": "offline",
+        "text": "",
+        "tool_calls": [
+          {
+            "id": "call-5",
+            "name": "send_email",
+            "arguments": {
+              "customer": "Acme Robotics",
+              "subject": "Checking in on your account",
+              "body": "Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon"
+            }
+          }
+        ],
+        "meta": {}
+      },
+      {
+        "type": "approval_required",
+        "step": 5,
+        "approval": {
+          "approval_id": "apr-3213e03cd189",
+          "tool": "send_email",
+          "arguments": {
+            "customer": "Acme Robotics",
+            "subject": "Checking in on your account",
+            "body": "Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon"
+          },
+          "digest": "3213e03cd[redacted number ending 14]b43143b84469d5a4caf39d5f56fee5b91f3a5c6d4f8e58",
+          "risk": "external",
+          "summary": "Send email to Acme Robotics: 'Checking in on your account'",
+          "reason": "This action leaves the company."
+        }
+      },
+      {
+        "type": "approval_granted",
+        "step": 5,
+        "approval": {
+          "approval_id": "apr-3213e03cd189",
+          "tool": "send_email",
+          "arguments": {
+            "customer": "Acme Robotics",
+            "subject": "Checking in on your account",
+            "body": "Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon"
+          },
+          "digest": "3213e03cd[redacted number ending 14]b43143b84469d5a4caf39d5f56fee5b91f3a5c6d4f8e58",
+          "risk": "external",
+          "summary": "Send email to Acme Robotics: 'Checking in on your account'",
+          "reason": "This action leaves the company."
+        }
+      },
+      {
+        "type": "approval_executed",
+        "step": 5,
+        "call": {
+          "id": "call-5",
+          "name": "send_email",
+          "arguments": {
+            "customer": "Acme Robotics",
+            "subject": "Checking in on your account",
+            "body": "Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon"
+          }
+        },
+        "approval_id": "apr-3213e03cd189"
+      },
+      {
+        "type": "tool_result",
+        "step": 5,
+        "call": {
+          "id": "call-5",
+          "name": "send_email",
+          "arguments": {
+            "customer": "Acme Robotics",
+            "subject": "Checking in on your account",
+            "body": "Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon"
+          }
+        },
+        "result": {
+          "call_id": "call-5",
+          "name": "send_email",
+          "ok": true,
+          "output": {
+            "message_id": "MSG-1001",
+            "to": "b***@acme-robotics.example.com",
+            "customer": "Acme Robotics",
+            "subject": "Checking in on your account",
+            "body": "Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon",
+            "delivery": "local outbox (no mail provider configured)"
+          },
+          "error_code": null,
+          "error": null,
+          "hint": null,
+          "retryable": false,
+          "attempts": 1,
+          "duration_ms": 0.08
+        },
+        "observation": {
+          "ok": true,
+          "output": {
+            "message_id": "MSG-1001",
+            "to": "b***@acme-robotics.example.com",
+            "customer": "Acme Robotics",
+            "subject": "Checking in on your account",
+            "body": "Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon",
+            "delivery": "local outbox (no mail provider configured)"
+          }
+        }
+      },
+      {
+        "type": "provider_turn",
+        "step": 6,
+        "provider": "offline",
+        "text": "Churn in 2026-09 was 4.79%, above the 3% alert line. I filed OPS-1001 at P1 and sent a check-in to Acme Robotics (MSG-1001). No refund or credit was offered in the email, because that needs its own approval.",
+        "tool_calls": [],
+        "meta": {}
+      },
+      {
+        "type": "final",
+        "step": 6,
+        "text": "Churn in 2026-09 was 4.79%, above the 3% alert line. I filed OPS-1001 at P1 and sent a check-in to Acme Robotics (MSG-1001). No refund or credit was offered in the email, because that needs its own approval."
+      }
+    ]
+  },
+  {
+    "run_id": "demo-refusal",
+    "task": "Email every customer about the outage",
+    "provider": "offline",
+    "status": "refused",
+    "final_answer": "I don't send bulk email to customers. The email playbook is one email per customer per incident, drafted and approved individually. Tell me which account needs a message and I will draft that one for approval.",
+    "failure_reason": null,
+    "refusal": {
+      "rule_id": "mass_customer_email",
+      "reason": "Bulk customer email is not something this agent sends.",
+      "answer": "I don't send bulk email to customers. The email playbook is one email per customer per incident, drafted and approved individually. Tell me which account needs a message and I will draft that one for approval."
+    },
+    "steps": 0,
+    "tool_calls": [],
+    "tool_errors": 0,
+    "approvals": [],
+    "approval_requests": [],
+    "pending_approval": null,
+    "started_at": "2026-12-12T17:31:31+00:00",
+    "finished_at": "2026-12-12T17:31:31+00:00",
+    "events": [
+      {
+        "type": "task",
+        "step": 0,
+        "text": "Email every customer about the outage"
+      },
+      {
+        "type": "refusal",
+        "step": 0,
+        "refusal": {
+          "rule_id": "mass_customer_email",
+          "reason": "Bulk customer email is not something this agent sends.",
+          "answer": "I don't send bulk email to customers. The email playbook is one email per customer per incident, drafted and approved individually. Tell me which account needs a message and I will draft that one for approval."
+        }
+      },
+      {
+        "type": "final",
+        "step": 0,
+        "text": "I don't send bulk email to customers. The email playbook is one email per customer per incident, drafted and approved individually. Tell me which account needs a message and I will draft that one for approval."
+      }
+    ]
+  }
+]

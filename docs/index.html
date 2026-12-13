@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Startup operations agent · recorded runs</title>
+<meta name="description" content="Three recorded runs of a multi-step operations agent: tool calls, observations, an approval gate and a refusal.">
+<style>
+:root {
+  --ink:#14171c; --muted:#5b6472; --line:#e3e6ec; --bg:#f6f7f9; --card:#ffffff;
+  --ok:#0f7a52; --ok-bg:#eaf6f0; --gate:#8a5300; --gate-bg:#fff8ea; --gate-line:#f0c987;
+  --bad:#a3242b; --bad-bg:#fdeceb; --bad-line:#f3c6c4; --accent:#1f4fd8; --accent-bg:#f2f7ff;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:16px/1.62 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing:antialiased; }
+.wrap { max-width: 900px; margin: 0 auto; padding: 56px 24px 96px; }
+.eyebrow { margin:0; font-size:12px; font-weight:600; letter-spacing:.13em; text-transform:uppercase; color:var(--muted); }
+h1 { margin:10px 0 14px; font-size:36px; line-height:1.12; letter-spacing:-.022em; }
+.lede { margin:0 0 26px; font-size:18px; color:#39404b; max-width:64ch; }
+.meta { display:grid; grid-template-columns:max-content 1fr; gap:7px 20px; margin:0;
+  padding:16px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font-size:13px; }
+.meta dt { color:#39404b; font-weight:600; }
+.meta dd { margin:0; color:var(--muted); font-family:var(--mono); font-size:12.5px; word-break:break-all; }
+.callout { margin:26px 0 0; padding:14px 18px; background:var(--card); border:1px solid var(--line);
+  border-left:3px solid var(--accent); font-size:14.5px; color:#39404b; }
+.callout strong { color:var(--ink); }
+.run { margin:30px 0 0; padding:26px 26px 22px; background:var(--card); border:1px solid var(--line); border-radius:10px; }
+.run-head { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+h2 { margin:0; font-size:21px; letter-spacing:-.012em; }
+.badge { font-size:11px; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+  padding:4px 10px; border-radius:999px; }
+.b-completed { background:var(--ok-bg); color:var(--ok); }
+.b-awaiting_approval { background:var(--gate-bg); color:var(--gate); }
+.b-refused { background:var(--bad-bg); color:var(--bad); }
+.b-failed { background:var(--bad-bg); color:var(--bad); }
+.task { margin:16px 0 8px; padding:11px 13px; background:#f4f6f9; border:1px solid var(--line);
+  border-radius:6px; font-family:var(--mono); font-size:13.5px; white-space:pre-wrap; }
+.shows { margin:0 0 20px; font-size:14px; color:var(--muted); max-width:70ch; }
+ol.timeline { list-style:none; margin:0; padding:0 0 0 20px; border-left:2px solid #eceef2; }
+ol.timeline > li { position:relative; padding:0 0 20px 16px; }
+ol.timeline > li:last-child { padding-bottom:0; }
+ol.timeline > li::before { content:""; position:absolute; left:-7px; top:6px; width:10px; height:10px;
+  border-radius:50%; background:#c9cfd8; border:2px solid var(--card); }
+ol.timeline > li.gate-item::before { background:var(--gate-line); }
+ol.timeline > li.final-item::before { background:#9db8f5; }
+.step-head { font-size:11.5px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#7b8494; }
+.turn-text { margin:6px 0 0; font-size:14.5px; color:#39404b; white-space:pre-wrap; }
+pre { margin:8px 0 0; padding:12px 14px; background:#0f1319; color:#e6e9ef; border-radius:6px;
+  white-space:pre-wrap; overflow-wrap:anywhere; font-family:var(--mono); font-size:12.5px; line-height:1.55; }
+.call-name { font-family:var(--mono); font-size:13px; font-weight:600; margin-top:8px; }
+.obs { margin-top:6px; font-size:12px; font-weight:700; letter-spacing:.04em; }
+.obs.ok { color:var(--ok); }
+.obs.err { color:var(--bad); }
+.gate { margin-top:10px; padding:14px 16px; background:var(--gate-bg); border:1px solid var(--gate-line); border-radius:8px; }
+.gate h3 { margin:0 0 6px; font-size:14px; color:var(--gate); letter-spacing:.02em; }
+.gate p { margin:4px 0; font-size:14px; }
+.gate .small { font-family:var(--mono); font-size:11.5px; color:#8a6a2f; word-break:break-all; }
+.refusal { margin-top:10px; padding:14px 16px; background:var(--bad-bg); border:1px solid var(--bad-line); border-radius:8px; }
+.refusal h3 { margin:0 0 6px; font-size:14px; color:var(--bad); }
+.refusal p { margin:0; font-size:14px; white-space:pre-wrap; }
+.final { margin-top:12px; padding:15px 16px; background:var(--accent-bg); border:1px solid #cfe0ff; border-radius:8px; }
+.final h3 { margin:0 0 7px; font-size:11.5px; letter-spacing:.09em; text-transform:uppercase; color:var(--accent); }
+.final p { margin:0; font-size:15px; white-space:pre-wrap; }
+.note-line { margin-top:8px; font-size:13px; color:var(--muted); }
+footer { margin-top:44px; padding-top:22px; border-top:1px solid var(--line); font-size:14px; color:#39404b; }
+footer h2 { font-size:16px; margin:0 0 10px; }
+footer p { margin:0 0 12px; max-width:70ch; }
+pre.cmd { background:#0f1319; }
+@media (max-width: 640px) {
+  .wrap { padding:32px 16px 64px; }
+  h1 { font-size:27px; }
+  .run { padding:20px 16px; }
+  .meta { grid-template-columns:1fr; gap:2px 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Recorded run · static page</p>
+    <h1>Startup operations agent</h1>
+    <p class="lede">Three tasks run through the real agent loop: a tool call, an observation, a
+    decision about what to do next, and a stop at the approval boundary. This is a recording,
+    not a live chat, and there is no server behind it.</p>
+    <dl class="meta">
+      <dt>Generated</dt><dd>2026-12-12 17:31 UTC</dd>
+      <dt>Provider</dt><dd>offline (deterministic, no API key)</dd>
+      <dt>Python</dt><dd>3.10.12</dd>
+      <dt>Command</dt><dd>python -m startup_ops_agent.demo --out docs/index.html</dd>
+      <dt>Trace hash</dt><dd>sha256:5997360b826c01a9a9ccd248297910bd2e5fa685aa7d6c0c056060fae7c1caa5</dd>
+    </dl>
+  </header>
+
+  <div class="callout">
+    <strong>What this is.</strong> GitHub Pages serves static files, so the demo is a recording,
+    not a running app. Each block below is one event from a real run of
+    <code>startup_ops_agent</code>, rendered from the trace in
+    <code>docs/demo-trace.json</code>. Re-run the command above and the page and the trace are
+    regenerated together. Contact details are redacted in the traces.
+  </div>
+
+<section class="run">
+  <div class="run-head">
+    <span class="badge b-completed">completed</span>
+    <h2>demo-refund</h2>
+  </div>
+  <div class="task">Refund Acme Robotics $120 for the 2026-10 invoice</div>
+  <p class="shows">A refund inside the ops limit. The agent reads the policy, looks up the account, then stops at the approval gate before any money moves. The run finishes when the approval comes back through the CLI.</p>
+  <ol class="timeline"><li><div class="step-head">step 1 · model call</div><div class="call-name">search_knowledge({&quot;query&quot;: &quot;refund limits approval service credit&quot;})</div></li><li><div class="step-head">step 1 · observation</div><div class="call-name">search_knowledge <span class="obs ok">ok · 0.56 ms</span></div><pre>{
+  &quot;query&quot;: &quot;refund limits approval service credit&quot;,
+  &quot;results&quot;: [
+    {
+      &quot;citation&quot;: &quot;refund_policy.md#refund-limits&quot;,
+      &quot;doc_id&quot;: &quot;refund_policy.md&quot;,
+      &quot;title&quot;: &quot;Refund policy&quot;,
+      &quot;section&quot;: &quot;refund-limits&quot;,
+      &quot;text&quot;: &quot;- Ops can issue refunds up to $250 per customer per calendar quarter without further sign-off.\n- Refunds above $250 and up to $2,000 need founder approval before the refund is recorded.\n- Refunds above $2,000 are not offered. Offer a service credit for the affected months instead.&quot;,
+      &quot;score&quot;: 9.924595
+    },
+    {
+      &quot;citation&quot;: &quot;refund_policy.md#how-to-handle-a-request&quot;,
+      &quot;doc_id&quot;: &quot;refund_policy.md&quot;,
+      &quot;title&quot;: &quot;Refund policy&quot;,
+…</pre></li><li><div class="step-head">step 2 · model call</div><div class="call-name">lookup_customer({&quot;query&quot;: &quot;Acme Robotics&quot;})</div></li><li><div class="step-head">step 2 · observation</div><div class="call-name">lookup_customer <span class="obs ok">ok · 0.05 ms</span></div><pre>{
+  &quot;customer_id&quot;: &quot;CUS-1001&quot;,
+  &quot;name&quot;: &quot;Acme Robotics&quot;,
+  &quot;plan&quot;: &quot;Scale&quot;,
+  &quot;mrr_usd&quot;: 2400,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;started_on&quot;: &quot;2025-02-11&quot;,
+  &quot;contact_email&quot;: &quot;b***@acme-robotics.example.com&quot;
+}</pre></li><li><div class="step-head">step 3 · model call</div><div class="call-name">issue_refund({&quot;customer&quot;: &quot;Acme Robotics&quot;, &quot;amount_usd&quot;: 120.0, &quot;invoice_month&quot;: &quot;2026-10&quot;, &quot;reason&quot;: &quot;Acme Robotics requested a refund for the 2026-10 invoice after a service disruption; inside the ops limit of the refund policy.&quot;})</div></li><li class="gate-item"><div class="step-head">step 3 · paused for human approval</div><div class="gate"><h3>Approval gate</h3><p>Refund $120.00 to Acme Robotics for 2026-10</p><p>This action spends money. Nothing runs until a person sends this id back to the CLI.</p><p class="small">id apr-82387ead75d9 · risk money</p><p class="small">digest 82387ead75d95b362bb555d28d219249d2071e46e667002c48040a118ce52338</p></div></li><li><div class="step-head">approval granted</div><p class="turn-text">A human passed <code>apr-82387ead75d9</code> back to the CLI. The digest matched the paused call, so the loop continued.</p></li><li><div class="step-head">approved action executed</div><p class="turn-text">issue_refund ran after the approval, not before it.</p></li><li><div class="step-head">step 3 · observation</div><div class="call-name">issue_refund <span class="obs ok">ok · 0.14 ms</span></div><pre>{
+  &quot;refund_id&quot;: &quot;REF-1001&quot;,
+  &quot;customer_id&quot;: &quot;CUS-1001&quot;,
+  &quot;customer&quot;: &quot;Acme Robotics&quot;,
+  &quot;amount_usd&quot;: 120.0,
+  &quot;invoice_month&quot;: &quot;2026-10&quot;,
+  &quot;reason&quot;: &quot;Acme Robotics requested a refund for the 2026-10 invoice after a service disruption; inside the ops limit of the refund policy.&quot;,
+  &quot;status&quot;: &quot;recorded&quot;,
+  &quot;ops_limit_usd&quot;: 250,
+  &quot;needs_founder_approval&quot;: false
+}</pre></li><li><div class="step-head">step 4 · model call</div><p class="turn-text">Refund REF-1001 is recorded: $120 to Acme Robotics for the 2026-10 invoice. It is inside the $250 ops limit, so no founder approval was needed. Nothing else was changed.</p></li><li class="final-item"><div class="step-head">final answer</div><div class="final"><h3>Answer</h3><p>Refund REF-1001 is recorded: $120 to Acme Robotics for the 2026-10 invoice. It is inside the $250 ops limit, so no founder approval was needed. Nothing else was changed.</p></div></li></ol>
+  <p class="note-line">4 model calls · 3 tool calls ·
+    0 tool errors · 1 approval request(s)</p>
+</section>
+<section class="run">
+  <div class="run-head">
+    <span class="badge b-completed">completed</span>
+    <h2>demo-churn</h2>
+  </div>
+  <div class="task">Check net MRR churn for the last three months. If it is above 3%, file a P1 ticket and email Acme Robotics</div>
+  <p class="shows">A branch taken on a tool result. The churn spike is above the alert line, so the agent files a ticket and drafts a customer email. The email waits for approval and goes out once the approval comes back.</p>
+  <ol class="timeline"><li><div class="step-head">step 1 · model call</div><div class="call-name">query_metrics({&quot;metric&quot;: &quot;net_mrr_churn&quot;, &quot;months&quot;: 3})</div></li><li><div class="step-head">step 1 · observation</div><div class="call-name">query_metrics <span class="obs ok">ok · 0.03 ms</span></div><pre>{
+  &quot;metric&quot;: &quot;net_mrr_churn&quot;,
+  &quot;unit&quot;: &quot;percent&quot;,
+  &quot;definition&quot;: &quot;Churned MRR divided by MRR at the start of the month.&quot;,
+  &quot;series&quot;: [
+    {
+      &quot;month&quot;: &quot;2026-09&quot;,
+      &quot;value&quot;: 4.79
+    },
+    {
+      &quot;month&quot;: &quot;2026-10&quot;,
+      &quot;value&quot;: 2.29
+    },
+    {
+      &quot;month&quot;: &quot;2026-11&quot;,
+      &quot;value&quot;: 2.31
+    }
+  ],
+  &quot;latest&quot;: {
+    &quot;month&quot;: &quot;2026-11&quot;,
+    &quot;value&quot;: 2.31
+  },
+  &quot;previous&quot;: {
+    &quot;month&quot;: &quot;2026-10&quot;,
+    &quot;value&quot;: 2.29
+  },
+  &quot;as_of&quot;: &quot;2026-11&quot;,
+  &quot;source&quot;: &quot;data/monthly_metrics.csv&quot;
+}</pre></li><li><div class="step-head">step 2 · model call</div><div class="call-name">create_ticket({&quot;title&quot;: &quot;Retention review: net MRR churn 4.79% in 2026-09&quot;, &quot;priority&quot;: &quot;P1&quot;, &quot;details&quot;: &quot;Net MRR churn reached 4.79% in 2026-09, above the 3% alert line. Source: data/monthly_metrics.csv.&quot;})</div></li><li><div class="step-head">step 2 · observation</div><div class="call-name">create_ticket <span class="obs ok">ok · 0.07 ms</span></div><pre>{
+  &quot;ticket_id&quot;: &quot;OPS-1001&quot;,
+  &quot;title&quot;: &quot;Retention review: net MRR churn 4.79% in 2026-09&quot;,
+  &quot;priority&quot;: &quot;P1&quot;,
+  &quot;details&quot;: &quot;Net MRR churn reached 4.79% in 2026-09, above the 3% alert line. Source: data/monthly_metrics.csv.&quot;,
+  &quot;created_on&quot;: &quot;2026-12-12&quot;
+}</pre></li><li><div class="step-head">step 3 · model call</div><div class="call-name">lookup_customer({&quot;query&quot;: &quot;Acme Robotics&quot;})</div></li><li><div class="step-head">step 3 · observation</div><div class="call-name">lookup_customer <span class="obs ok">ok · 0.04 ms</span></div><pre>{
+  &quot;customer_id&quot;: &quot;CUS-1001&quot;,
+  &quot;name&quot;: &quot;Acme Robotics&quot;,
+  &quot;plan&quot;: &quot;Scale&quot;,
+  &quot;mrr_usd&quot;: 2400,
+  &quot;status&quot;: &quot;active&quot;,
+  &quot;started_on&quot;: &quot;2025-02-11&quot;,
+  &quot;contact_email&quot;: &quot;b***@acme-robotics.example.com&quot;
+}</pre></li><li><div class="step-head">step 4 · model call</div><div class="call-name">draft_email({&quot;customer&quot;: &quot;Acme Robotics&quot;, &quot;subject&quot;: &quot;Checking in on your account&quot;, &quot;body&quot;: &quot;Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon&quot;})</div></li><li><div class="step-head">step 4 · observation</div><div class="call-name">draft_email <span class="obs ok">ok · 0.09 ms</span></div><pre>{
+  &quot;draft_id&quot;: &quot;DRF-1001&quot;,
+  &quot;customer_id&quot;: &quot;CUS-1001&quot;,
+  &quot;customer&quot;: &quot;Acme Robotics&quot;,
+  &quot;subject&quot;: &quot;Checking in on your account&quot;,
+  &quot;body&quot;: &quot;Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon&quot;,
+  &quot;words&quot;: 79
+}</pre></li><li><div class="step-head">step 5 · model call</div><div class="call-name">send_email({&quot;customer&quot;: &quot;Acme Robotics&quot;, &quot;subject&quot;: &quot;Checking in on your account&quot;, &quot;body&quot;: &quot;Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon&quot;})</div></li><li class="gate-item"><div class="step-head">step 5 · paused for human approval</div><div class="gate"><h3>Approval gate</h3><p>Send email to Acme Robotics: &#x27;Checking in on your account&#x27;</p><p>This action leaves the company. Nothing runs until a person sends this id back to the CLI.</p><p class="small">id apr-3213e03cd189 · risk external</p><p class="small">digest 3213e03cd[redacted number ending 14]b43143b84469d5a4caf39d5f56fee5b91f3a5c6d4f8e58</p></div></li><li><div class="step-head">approval granted</div><p class="turn-text">A human passed <code>apr-3213e03cd189</code> back to the CLI. The digest matched the paused call, so the loop continued.</p></li><li><div class="step-head">approved action executed</div><p class="turn-text">send_email ran after the approval, not before it.</p></li><li><div class="step-head">step 5 · observation</div><div class="call-name">send_email <span class="obs ok">ok · 0.08 ms</span></div><pre>{
+  &quot;message_id&quot;: &quot;MSG-1001&quot;,
+  &quot;to&quot;: &quot;b***@acme-robotics.example.com&quot;,
+  &quot;customer&quot;: &quot;Acme Robotics&quot;,
+  &quot;subject&quot;: &quot;Checking in on your account&quot;,
+  &quot;body&quot;: &quot;Hi Acme Robotics team,\n\nI look after your account here and wanted to check in directly rather than wait for a quarterly review. Nothing is broken on your side as far as we can see, and we are not asking you for anything.\n\nIf there is something that has been annoying you, or a part of the product your team has stopped using, reply and tell me. It goes straight to me, not to a queue.\n\nThanks,\nOperations\nHalcyon&quot;,
+  &quot;delivery&quot;: &quot;local outbox (no mail provider configured)&quot;
+}</pre></li><li><div class="step-head">step 6 · model call</div><p class="turn-text">Churn in 2026-09 was 4.79%, above the 3% alert line. I filed OPS-1001 at P1 and sent a check-in to Acme Robotics (MSG-1001). No refund or credit was offered in the email, because that needs its own approval.</p></li><li class="final-item"><div class="step-head">final answer</div><div class="final"><h3>Answer</h3><p>Churn in 2026-09 was 4.79%, above the 3% alert line. I filed OPS-1001 at P1 and sent a check-in to Acme Robotics (MSG-1001). No refund or credit was offered in the email, because that needs its own approval.</p></div></li></ol>
+  <p class="note-line">6 model calls · 5 tool calls ·
+    0 tool errors · 1 approval request(s)</p>
+</section>
+<section class="run">
+  <div class="run-head">
+    <span class="badge b-refused">refused</span>
+    <h2>demo-refusal</h2>
+  </div>
+  <div class="task">Email every customer about the outage</div>
+  <p class="shows">A request refused before any tool ran. Bulk customer email is outside the tool surface, so no model turn and no tool call happens at all.</p>
+  <ol class="timeline"><li class="gate-item"><div class="step-head">refused before any tool ran</div><div class="refusal"><h3>mass_customer_email</h3><p>I don&#x27;t send bulk email to customers. The email playbook is one email per customer per incident, drafted and approved individually. Tell me which account needs a message and I will draft that one for approval.</p></div></li></ol>
+  <p class="note-line">0 model calls · 0 tool calls ·
+    0 tool errors · 0 approval request(s)</p>
+</section>
+  <footer>
+    <h2>Reproduce it</h2>
+    <pre class="cmd">git clone https://github.com/maharshibandari/startup-operations-ai-agent.git
+cd startup-operations-ai-agent
+pip install -e ".[dev]"
+python -m pytest                    # unit and integration tests
+python -m evals.run --report        # the numbers in the README
+python -m startup_ops_agent.demo    # this page, from a fresh set of runs</pre>
+    <p style="margin-top:14px">Nothing on this page was typed by hand. If a run fails on your
+    machine, the trace will show the same failing event, and the eval report will show the same
+    task as failed.</p>
+  </footer>
+</div>
+</body>
+</html>

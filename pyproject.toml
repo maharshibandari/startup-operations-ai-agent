@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "startup-ops-agent"
+version = "0.1.0"
+description = "A multi-step operations agent with a real tool loop, a human approval boundary and a reproducible eval suite."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Maharshi Bandari" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+
+[project.scripts]
+startup-ops = "startup_ops_agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["startup_ops_agent*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
